@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orb-studio": {
+      "type": "http",
+      "url": "https://orbstudio.org/mcp"
+    }
+  }
+}

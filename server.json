@@ -1,0 +1,62 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.farenberglord-star/orb-studio",
+  "title": "Orb Studio news radars",
+  "version": "1.3.0",
+  "description": "Showcase card for the Orb Studio tool get_news_by_topic. The live server at https://orbstudio.org/mcp exposes this tool among many others. Connect there; do not expect a single-tool server at this repository.",
+  "websiteUrl": "https://orbstudio.org",
+  "icons": [
+    {
+      "src": "https://orbstudio.org/media/david-poster.jpg",
+      "mimeType": "image/jpeg"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/farenberglord-star/Orb-studio-",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://orbstudio.org/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "_meta": {
+    "org.orbstudio/links": {
+      "llms_txt": "https://orbstudio.org/llms.txt",
+      "openapi": "https://orbstudio.org/openapi.json",
+      "agent_card": "https://orbstudio.org/.well-known/agent.json",
+      "full_card_with_tools": "https://orbstudio.org/.well-known/mcp/server-card.json",
+      "short_card": "https://orbstudio.org/mcp/server-card"
+    }
+  },
+  "tools": [
+    {
+      "name": "get_news_by_topic",
+      "description": "Main entry for news. Give a topic or question in any language; get matching live radar headlines with link, outlet and a passport. Each passport line names the sensor and the scientist cards that produced it (speech act, checkability, state media, retellings vs first source, chain or wave, loudness vs measurement for earthquakes, warning signs for science headlines, call-to-action words, loaded words, number checkable). It lists signs and reasons with the quoted words, never a verdict of true or false; null means not measured. Also returns data_gaps (what Orb Studio has switched off now) and topic_sensors (rates, crypto, quakes, science). No AI, free, not a forecast.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Topic or question, e.g. Hormuz, Ukraine, Europe, Bundestag; empty = top headlines"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
